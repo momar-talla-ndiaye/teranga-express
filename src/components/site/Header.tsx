@@ -1,18 +1,13 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
-
-const nav = [
-  { to: "/destinations", label: "Destinations" },
-  { to: "/about", label: "L'agence" },
-  { to: "/blog", label: "Carnets" },
-  { to: "/contact", label: "Contact" },
-] as const;
+import { Menu, X, Bus, Phone } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 
 export function Header() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { lang, setLang, t } = useI18n();
 
   const isHome = pathname === "/";
 
@@ -27,66 +22,102 @@ export function Header() {
 
   const transparent = isHome && !scrolled && !open;
 
+  const nav = [
+    { to: "/destinations", label: t("nav.destinations") },
+    { to: "/tarifs", label: t("nav.fares") },
+    { to: "/about", label: t("nav.about") },
+    { to: "/faq", label: t("nav.faq") },
+    { to: "/contact", label: t("nav.contact") },
+  ] as const;
+
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         transparent
-          ? "bg-transparent text-cream"
-          : "bg-background/90 backdrop-blur-md border-b border-border text-foreground shadow-soft"
+          ? "bg-transparent text-white"
+          : "bg-background/95 backdrop-blur-md border-b border-border text-foreground shadow-soft"
       }`}
-      style={transparent ? { color: "var(--cream)" } : undefined}
     >
-      <div className="mx-auto max-w-[1320px] px-6 md:px-10 flex items-center justify-between h-20">
-        <Link to="/" className="group flex items-baseline gap-2">
-          <span className="font-display text-2xl md:text-[28px] tracking-tight">Chikory</span>
-          <span className="eyebrow !text-[0.6rem]" style={{ color: "inherit", opacity: 0.7 }}>Voyage</span>
+      <div className="mx-auto max-w-[1320px] px-5 md:px-10 flex items-center justify-between h-18 md:h-20 py-3">
+        <Link to="/" className="flex items-center gap-2.5 shrink-0">
+          <span
+            className={`w-9 h-9 rounded-full flex items-center justify-center ${
+              transparent ? "bg-white/15 backdrop-blur" : "bg-sun-gradient"
+            }`}
+          >
+            <Bus size={18} className="text-white" />
+          </span>
+          <span className="font-display text-xl md:text-2xl font-semibold leading-none">
+            Téranga<span style={{ color: "var(--ocre)" }}>.</span>Express
+          </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-10">
+        <nav className="hidden lg:flex items-center gap-7">
           {nav.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className="text-[0.82rem] tracking-[0.18em] uppercase font-medium hover:opacity-70 transition-opacity"
-              activeProps={{ className: "opacity-100 [&::after]:content-[''] relative" }}
+              className="text-[0.8rem] tracking-[0.12em] uppercase font-semibold hover:opacity-70 transition-opacity"
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-4">
-          <Link
-            to="/contact"
-            className="text-[0.78rem] tracking-[0.2em] uppercase font-medium px-5 py-2.5 border border-current rounded-full hover:bg-current hover:text-background transition-colors"
+        <div className="hidden md:flex items-center gap-3">
+          <div className="flex items-center text-xs font-semibold rounded-full border border-current/40 overflow-hidden">
+            <button
+              onClick={() => setLang("fr")}
+              className={`px-2.5 py-1 transition-colors ${lang === "fr" ? "bg-current text-background" : ""}`}
+              aria-label="Français"
+            >FR</button>
+            <button
+              onClick={() => setLang("en")}
+              className={`px-2.5 py-1 transition-colors ${lang === "en" ? "bg-current text-background" : ""}`}
+              aria-label="English"
+            >EN</button>
+          </div>
+          <a
+            href="https://wa.me/221763159797"
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-2 text-[0.78rem] tracking-[0.14em] uppercase font-semibold px-4 py-2.5 rounded-full bg-sun-gradient text-white hover:opacity-90 transition-opacity"
           >
-            Réserver
-          </Link>
+            <Phone size={14} /> 76 315 97 97
+          </a>
         </div>
 
         <button
-          className="md:hidden p-2 -mr-2"
+          className="lg:hidden p-2 -mr-2"
           onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-label={open ? "Fermer" : "Menu"}
         >
-          {open ? <X size={22} /> : <Menu size={22} />}
+          {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
       {open && (
-        <div className="md:hidden bg-background text-foreground border-t border-border">
-          <nav className="px-6 py-8 flex flex-col gap-6">
+        <div className="lg:hidden bg-background text-foreground border-t border-border">
+          <nav className="px-6 py-8 flex flex-col gap-5">
             {nav.map((item) => (
-              <Link key={item.to} to={item.to} className="font-display text-3xl">
+              <Link key={item.to} to={item.to} className="font-display text-2xl">
                 {item.label}
               </Link>
             ))}
-            <Link
-              to="/contact"
-              className="mt-4 text-[0.78rem] tracking-[0.2em] uppercase font-medium px-6 py-3 border border-foreground rounded-full self-start"
-            >
-              Réserver
-            </Link>
+            <div className="flex items-center gap-3 pt-4 border-t border-border">
+              <div className="flex items-center text-xs font-semibold rounded-full border border-foreground/30 overflow-hidden">
+                <button onClick={() => setLang("fr")} className={`px-3 py-1.5 ${lang === "fr" ? "bg-foreground text-background" : ""}`}>FR</button>
+                <button onClick={() => setLang("en")} className={`px-3 py-1.5 ${lang === "en" ? "bg-foreground text-background" : ""}`}>EN</button>
+              </div>
+              <a
+                href="https://wa.me/221763159797"
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2.5 rounded-full bg-sun-gradient text-white"
+              >
+                <Phone size={14} /> WhatsApp
+              </a>
+            </div>
           </nav>
         </div>
       )}

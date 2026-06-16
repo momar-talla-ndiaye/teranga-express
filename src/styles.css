@@ -5,12 +5,13 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ──────────────────────────────────────────────────────────────
-   Chikory Voyage — Design System
-   Palette "Évasion luxe" : océan profond, sable, or, crème
+   Téranga Express — Design System "Pure Sénégalais"
+   Ocre terre · Bleu atlantique · Rouge bougainvillier
+   Vert baobab · Beige sable
    ────────────────────────────────────────────────────────────── */
 
 @theme inline {
-  --font-display: "Cormorant Garamond", "Cormorant", ui-serif, Georgia, serif;
+  --font-display: "Fraunces", "Cormorant Garamond", ui-serif, Georgia, serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -38,152 +39,134 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-ocean: var(--ocean);
-  --color-ocean-deep: var(--ocean-deep);
-  --color-sand: var(--sand);
-  --color-cream: var(--cream);
-  --color-gold: var(--gold);
-  --color-gold-soft: var(--gold-soft);
+  --color-ocre: var(--ocre);
+  --color-atlantique: var(--atlantique);
+  --color-bougainvillier: var(--bougainvillier);
+  --color-baobab: var(--baobab);
+  --color-sable: var(--sable);
 }
 
 :root {
-  --radius: 0.25rem;
+  --radius: 0.5rem;
 
-  /* Brand */
-  --ocean-deep: oklch(0.32 0.05 215);   /* #0B3D4D */
-  --ocean: oklch(0.45 0.06 215);
-  --sand: oklch(0.88 0.04 80);          /* #E8DCC4 */
-  --cream: oklch(0.965 0.012 80);       /* #F5F1EA */
-  --gold: oklch(0.72 0.10 75);          /* #C9A36A */
-  --gold-soft: oklch(0.82 0.07 80);
+  /* Brand — Pure Sénégalais */
+  --ocre: oklch(0.66 0.13 60);              /* #C68E3C */
+  --atlantique: oklch(0.40 0.08 245);       /* #1A5276 */
+  --bougainvillier: oklch(0.55 0.18 25);    /* #C0392B */
+  --baobab: oklch(0.48 0.13 145);           /* #2E7D32 */
+  --sable: oklch(0.94 0.025 80);            /* #F5E6CA */
 
   /* Semantic */
-  --background: var(--cream);
-  --foreground: oklch(0.22 0.03 215);
+  --background: oklch(0.985 0.008 80);
+  --foreground: oklch(0.20 0.03 245);
 
-  --card: oklch(0.99 0.005 80);
+  --card: oklch(1 0 0);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
 
-  --primary: var(--ocean-deep);
-  --primary-foreground: var(--cream);
+  --primary: var(--atlantique);
+  --primary-foreground: oklch(0.985 0.008 80);
 
-  --secondary: var(--sand);
-  --secondary-foreground: var(--ocean-deep);
+  --secondary: var(--sable);
+  --secondary-foreground: var(--atlantique);
 
-  --muted: oklch(0.93 0.02 80);
-  --muted-foreground: oklch(0.45 0.03 215);
+  --muted: oklch(0.95 0.015 80);
+  --muted-foreground: oklch(0.45 0.02 245);
 
-  --accent: var(--gold);
-  --accent-foreground: oklch(0.18 0.02 215);
+  --accent: var(--ocre);
+  --accent-foreground: oklch(1 0 0);
 
-  --destructive: oklch(0.55 0.20 27);
-  --destructive-foreground: var(--cream);
+  --destructive: var(--bougainvillier);
+  --destructive-foreground: oklch(0.985 0.008 80);
 
   --border: oklch(0.88 0.02 80);
-  --input: oklch(0.90 0.02 80);
-  --ring: var(--gold);
+  --input: oklch(0.92 0.02 80);
+  --ring: var(--ocre);
 
-  /* Effects */
-  --shadow-soft: 0 1px 2px oklch(0.32 0.05 215 / 0.06), 0 8px 24px -8px oklch(0.32 0.05 215 / 0.12);
-  --shadow-lift: 0 2px 4px oklch(0.32 0.05 215 / 0.08), 0 24px 48px -16px oklch(0.32 0.05 215 / 0.22);
-  --gradient-hero: linear-gradient(180deg, oklch(0.18 0.04 215 / 0.10) 0%, oklch(0.18 0.04 215 / 0.55) 70%, oklch(0.10 0.03 215 / 0.85) 100%);
-  --gradient-gold: linear-gradient(135deg, var(--gold) 0%, var(--gold-soft) 100%);
+  --shadow-soft: 0 1px 2px oklch(0.40 0.08 245 / 0.06), 0 8px 24px -8px oklch(0.40 0.08 245 / 0.14);
+  --shadow-lift: 0 2px 4px oklch(0.40 0.08 245 / 0.10), 0 24px 48px -16px oklch(0.40 0.08 245 / 0.22);
+  --gradient-hero: linear-gradient(180deg, oklch(0.18 0.04 245 / 0.20) 0%, oklch(0.18 0.04 245 / 0.55) 60%, oklch(0.12 0.04 245 / 0.85) 100%);
+  --gradient-sun: linear-gradient(135deg, var(--ocre) 0%, var(--bougainvillier) 100%);
+  --gradient-wax: linear-gradient(135deg, var(--ocre) 0%, var(--baobab) 50%, var(--atlantique) 100%);
 }
 
 .dark {
-  --background: oklch(0.18 0.03 215);
-  --foreground: var(--cream);
-  --card: oklch(0.22 0.03 215);
-  --card-foreground: var(--cream);
+  --background: oklch(0.18 0.03 245);
+  --foreground: oklch(0.96 0.01 80);
+  --card: oklch(0.22 0.03 245);
+  --card-foreground: var(--foreground);
   --popover: var(--card);
-  --popover-foreground: var(--cream);
-  --primary: var(--gold);
-  --primary-foreground: oklch(0.18 0.03 215);
-  --secondary: oklch(0.28 0.03 215);
-  --secondary-foreground: var(--cream);
-  --muted: oklch(0.26 0.03 215);
+  --popover-foreground: var(--foreground);
+  --primary: var(--ocre);
+  --primary-foreground: oklch(0.18 0.03 245);
+  --secondary: oklch(0.26 0.03 245);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.24 0.03 245);
   --muted-foreground: oklch(0.75 0.02 80);
-  --accent: var(--gold);
-  --accent-foreground: oklch(0.18 0.03 215);
-  --border: oklch(0.30 0.03 215);
-  --input: oklch(0.30 0.03 215);
-  --ring: var(--gold);
+  --accent: var(--ocre);
+  --accent-foreground: oklch(0.18 0.03 245);
+  --border: oklch(0.30 0.03 245);
+  --input: oklch(0.30 0.03 245);
+  --ring: var(--ocre);
 }
 
 @layer base {
   * { border-color: var(--color-border); }
-
   html { scroll-behavior: smooth; }
-
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
   }
-
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-weight: 500;
+    letter-spacing: -0.015em;
   }
-
-  ::selection {
-    background: var(--gold);
-    color: var(--ocean-deep);
-  }
+  ::selection { background: var(--ocre); color: white; }
 }
 
 @layer utilities {
   .font-display { font-family: var(--font-display); }
   .font-sans { font-family: var(--font-sans); }
-
   .text-balance { text-wrap: balance; }
   .text-pretty { text-wrap: pretty; }
 
   .eyebrow {
     font-family: var(--font-sans);
     font-size: 0.72rem;
-    letter-spacing: 0.28em;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    font-weight: 500;
-    color: var(--color-muted-foreground);
-  }
-
-  .gold-rule {
-    display: inline-block;
-    width: 2.5rem;
-    height: 1px;
-    background: var(--gold);
-    vertical-align: middle;
+    font-weight: 600;
   }
 
   .shadow-soft { box-shadow: var(--shadow-soft); }
   .shadow-lift { box-shadow: var(--shadow-lift); }
-
   .bg-hero-overlay { background-image: var(--gradient-hero); }
-  .bg-gold-gradient { background-image: var(--gradient-gold); }
+  .bg-sun-gradient { background-image: var(--gradient-sun); }
+  .bg-wax-gradient { background-image: var(--gradient-wax); }
 
-  .hover-lift {
-    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 500ms;
+  /* Wax / bogolan inspired pattern overlay */
+  .pattern-wax {
+    background-image:
+      radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0),
+      linear-gradient(45deg, transparent 48%, currentColor 48%, currentColor 52%, transparent 52%);
+    background-size: 16px 16px, 32px 32px;
+    opacity: 0.06;
   }
-  .hover-lift:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lift);
-  }
+
+  .hover-lift { transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 400ms; }
+  .hover-lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
 
   .img-zoom { overflow: hidden; }
-  .img-zoom img {
-    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .img-zoom:hover img { transform: scale(1.06); }
+  .img-zoom img { transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .img-zoom:hover img { transform: scale(1.05); }
 
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(16px); }
-    to   { opacity: 1; transform: translateY(0); }
+    to { opacity: 1; transform: translateY(0); }
   }
-  .animate-fade-up { animation: fade-up 800ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .animate-fade-up { animation: fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 }

@@ -1,14 +1,16 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import aboutCraft from "@/assets/about-craft.jpg";
+import { createFileRoute } from "@tanstack/react-router";
+import { Bus, Heart, ShieldCheck, Users } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
+import baobab from "@/assets/baobab.jpg";
+import market from "@/assets/market.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "L'agence · Chikory Voyage" },
-      { name: "description", content: "Maison de voyage sur mesure depuis 2003. Notre vision du voyage et nos engagements." },
-      { property: "og:title", content: "L'agence · Chikory Voyage" },
-      { property: "og:description", content: "Maison de voyage sur mesure depuis 2003." },
-      { property: "og:url", content: "/about" },
+      { title: "À propos · Téranga Express" },
+      { name: "description", content: "Une agence sénégalaise au service des voyageurs depuis le cœur de Dakar." },
+      { property: "og:title", content: "À propos · Téranga Express" },
+      { property: "og:image", content: baobab },
     ],
     links: [{ rel: "canonical", href: "/about" }],
   }),
@@ -16,66 +18,57 @@ export const Route = createFileRoute("/about")({
 });
 
 function Page() {
+  const { t, lang } = useI18n();
   return (
     <>
-      <section className="bg-secondary pt-40 md:pt-44 pb-20">
-        <div className="mx-auto max-w-[1320px] px-6 md:px-10 grid md:grid-cols-2 gap-16 items-end">
-          <div>
-            <p className="eyebrow" style={{ color: "var(--gold)" }}>
-              <span className="gold-rule mr-3 align-middle" /> Notre maison
-            </p>
-            <h1 className="mt-6 font-display text-5xl md:text-7xl leading-[0.95] text-balance">
-              Depuis 2003, une<br />certaine idée du voyage.
-            </h1>
-          </div>
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            Chikory Voyage est une maison familiale, fondée par Inès Chikory à son retour du Caire. Notre conviction : un voyage ne se vend pas, il se compose, à plusieurs mains, dans une conversation patiente.
-          </p>
+      <section className="bg-secondary pt-32 md:pt-40 pb-16">
+        <div className="mx-auto max-w-[1320px] px-5 md:px-10">
+          <p className="eyebrow" style={{ color: "var(--ocre)" }}>{t("nav.about")}</p>
+          <h1 className="mt-4 font-display text-5xl md:text-7xl text-balance max-w-3xl">{t("about.title")}</h1>
+          <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{t("about.sub")}</p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1320px] px-6 md:px-10 py-24">
-        <div className="img-zoom rounded-sm overflow-hidden mb-20">
-          <img src={aboutCraft} alt="Carnet de voyage, boussole et carte du monde" width={1400} height={1000} loading="lazy" className="w-full h-auto" />
+      <section className="mx-auto max-w-[1320px] px-5 md:px-10 py-20 grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p className="eyebrow" style={{ color: "var(--bougainvillier)" }}>Téranga</p>
+          <h2 className="mt-3 font-display text-4xl md:text-5xl text-balance">
+            {lang === "fr" ? "L'hospitalité sénégalaise, sur la route." : "Senegalese hospitality, on the road."}
+          </h2>
+          <p className="mt-5 text-muted-foreground leading-relaxed">
+            {lang === "fr"
+              ? "Téranga Express est née d'une conviction simple : voyager entre les régions du Sénégal et les pays voisins doit être confortable, sûr et abordable. Depuis notre agence de Scat Urbam à Dakar, nous opérons une flotte moderne de cars climatisés conduits par des chauffeurs expérimentés."
+              : "Téranga Express was born from a simple conviction: travelling between Senegal's regions and neighbouring countries should be comfortable, safe and affordable. From our Scat Urbam office in Dakar, we operate a modern fleet of air-conditioned coaches driven by experienced drivers."}
+          </p>
+          <p className="mt-4 text-muted-foreground leading-relaxed">
+            {lang === "fr"
+              ? "Chaque jour, nous relions les 14 régions du Sénégal et 5 capitales d'Afrique de l'Ouest, avec un objectif : que vous arriviez à destination reposé, à l'heure, et avec le sourire."
+              : "Every day we connect Senegal's 14 regions and 5 West African capitals — so you arrive rested, on time, and with a smile."}
+          </p>
         </div>
-
-        <div className="grid md:grid-cols-2 gap-16">
-          <div>
-            <h2 className="font-display text-4xl md:text-5xl mb-6">Notre méthode</h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Chaque voyage commence par un entretien d'écoute. Avant le devis, avant le catalogue. Nous prenons le temps de comprendre ce que vous cherchez vraiment — ce qui parfois prend plusieurs conversations.
-            </p>
-            <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-              Notre réseau de correspondants locaux, dans 60 pays, partage notre exigence : hospitalité réelle, sourcing éthique, savoir-faire transmis.
-            </p>
-          </div>
-          <div>
-            <h2 className="font-display text-4xl md:text-5xl mb-6">Nos engagements</h2>
-            <ul className="space-y-5">
-              {[
-                ["Transparence", "Tous nos prix sont détaillés, sans frais cachés ni surprises."],
-                ["Compensation carbone", "100 % des émissions de chaque voyage sont compensées par notre partenaire certifié Gold Standard."],
-                ["Économie locale", "Au moins 70 % des dépenses d'un séjour reviennent à des acteurs locaux."],
-                ["Disponibilité", "Un concepteur joignable 7j/7 pendant votre voyage."],
-              ].map(([t, d]) => (
-                <li key={t} className="border-b border-border pb-5">
-                  <h3 className="font-display text-2xl">{t}</h3>
-                  <p className="mt-2 text-muted-foreground">{d}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="grid grid-cols-2 gap-3">
+          <img src={baobab} alt="Baobab du Sénégal" loading="lazy" width={800} height={1000} className="rounded-xl object-cover aspect-[4/5] w-full" />
+          <img src={market} alt="Marché coloré" loading="lazy" width={800} height={1000} className="rounded-xl object-cover aspect-[4/5] w-full mt-10" />
         </div>
+      </section>
 
-        <div className="mt-24 text-center max-w-2xl mx-auto">
-          <p className="eyebrow" style={{ color: "var(--gold)" }}>Une idée en tête ?</p>
-          <h2 className="mt-4 font-display text-4xl md:text-5xl">Commençons par une conversation.</h2>
-          <Link
-            to="/contact"
-            className="mt-8 inline-block text-[0.82rem] tracking-[0.22em] uppercase font-medium px-8 py-4 bg-primary text-primary-foreground rounded-full"
-          >
-            Nous écrire
-          </Link>
+      <section className="bg-secondary py-20">
+        <div className="mx-auto max-w-[1320px] px-5 md:px-10">
+          <h2 className="font-display text-3xl md:text-4xl mb-10">{lang === "fr" ? "Nos valeurs" : "Our values"}</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              { icon: <ShieldCheck />, t: { fr: "Sécurité", en: "Safety" }, d: { fr: "Bus contrôlés, chauffeurs formés.", en: "Inspected coaches, trained drivers." }, c: "var(--baobab)" },
+              { icon: <Bus />, t: { fr: "Ponctualité", en: "Punctuality" }, d: { fr: "Départs respectés, suivi en temps réel.", en: "On-time departures, real-time tracking." }, c: "var(--atlantique)" },
+              { icon: <Heart />, t: { fr: "Téranga", en: "Hospitality" }, d: { fr: "Accueil chaleureux à bord et en agence.", en: "Warm welcome on board and in our office." }, c: "var(--bougainvillier)" },
+              { icon: <Users />, t: { fr: "Proximité", en: "Proximity" }, d: { fr: "Une équipe joignable 7j/7 sur WhatsApp.", en: "Team reachable 7/7 on WhatsApp." }, c: "var(--ocre)" },
+            ].map((v, i) => (
+              <div key={i} className="bg-card border border-border rounded-xl p-6">
+                <div className="w-11 h-11 rounded-full flex items-center justify-center text-white" style={{ background: v.c }}>{v.icon}</div>
+                <h3 className="mt-5 font-display text-xl">{v.t[lang]}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{v.d[lang]}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </>
