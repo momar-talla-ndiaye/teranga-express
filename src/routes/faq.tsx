@@ -14,14 +14,14 @@ export const Route = createFileRoute("/faq")({
   component: Page,
 });
 
-type QA = { q: { fr: string; en: string }; a: { fr: string; en: string } };
+type QA = { q: { fr: string; en: string }; a: { fr: React.ReactNode; en: React.ReactNode } };
 
 const items: QA[] = [
   {
     q: { fr: "Comment réserver mon billet ?", en: "How do I book my ticket?" },
     a: {
-      fr: "Utilisez le moteur de recherche sur la page d'accueil pour trouver votre trajet, puis cliquez sur \"Réserver sur WhatsApp\". Notre équipe confirme votre place en quelques minutes au +221 76 315 97 97.",
-      en: "Use the search engine on the home page to find your route, then click \"Book via WhatsApp\". Our team confirms your seat within minutes at +221 76 315 97 97.",
+      fr: <>Utilisez le moteur de recherche sur la page d'accueil pour trouver votre trajet, puis cliquez sur "Réserver sur WhatsApp". Notre équipe confirme votre place en quelques minutes au <a href="https://wa.me/221763159797" target="_blank" rel="noopener" className="underline hover:opacity-80">+221 76 315 97 97</a>.</>,
+      en: <>Use the search engine on the home page to find your route, then click "Book via WhatsApp". Our team confirms your seat within minutes at <a href="https://wa.me/221763159797" target="_blank" rel="noopener" className="underline hover:opacity-80">+221 76 315 97 97</a>.</>,
     },
   },
   {

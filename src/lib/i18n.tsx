@@ -30,7 +30,7 @@ export const dict: Dict = {
   "search.passengers": { fr: "Passagers", en: "Passengers" },
   "search.cta": { fr: "Rechercher", en: "Search" },
   "search.select_city": { fr: "Choisir une ville", en: "Select a city" },
-  "search.no_results": { fr: "Aucun trajet direct trouvé. Contactez-nous au 76 315 97 97.", en: "No direct route found. Contact us at +221 76 315 97 97." },
+  "search.no_results": { fr: "Aucun trajet direct trouvé pour cette recherche.", en: "No direct route found for this search." },
   "search.results": { fr: "Trajets disponibles", en: "Available routes" },
   "search.duration": { fr: "Durée", en: "Duration" },
   "search.stops": { fr: "Arrêts", en: "Stops" },
