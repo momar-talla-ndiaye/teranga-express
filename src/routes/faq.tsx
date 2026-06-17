@@ -14,7 +14,7 @@ export const Route = createFileRoute("/faq")({
   component: Page,
 });
 
-type QA = { q: { fr: string; en: string }; a: { fr: React.ReactNode; en: React.ReactNode } };
+type QA = { q: { fr: string; en: string }; a: { fr: ReactNode; en: ReactNode } };
 
 const items: QA[] = [
   {
