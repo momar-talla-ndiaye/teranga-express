@@ -22,7 +22,7 @@ function Page() {
         <p className="text-muted-foreground leading-relaxed">
           Téranga Express — Agence de transport interurbain.<br />
           Adresse : Dakar, Scat Urbam, Sénégal.<br />
-          Téléphone / WhatsApp : +221 76 315 97 97.<br />
+          Téléphone / WhatsApp : <a href="https://wa.me/221763159797" target="_blank" rel="noopener" className="underline hover:opacity-80">+221 76 315 97 97</a>.<br />
           Email : contact@teranga-express.sn.
         </p>
       </section>
