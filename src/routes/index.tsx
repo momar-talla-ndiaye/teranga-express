@@ -116,16 +116,22 @@ function Home() {
             {popularSlugs.map((slug) => {
               const city = getCity(slug)!;
               const rt = routes.find((r) => r.to === slug)!;
+              const details = [
+                `Dakar → ${city.name}`,
+                `${lang === "fr" ? "Durée" : "Duration"}: ${formatDuration(rt.durationMin, lang)}`,
+                `${lang === "fr" ? "Tarif" : "Fare"}: ${formatXOF(rt.priceXOF)}`,
+                `${lang === "fr" ? "Départs" : "Departures"}: ${rt.departures.join(", ")}`,
+              ].join("\n");
+              const waText = lang === "fr"
+                ? `Bonjour Téranga Express,\n\nJe souhaite réserver un billet pour le trajet suivant :\n\n${details}\n\nMerci de confirmer la disponibilité.`
+                : `Hello Téranga Express,\n\nI would like to book a ticket for the following route:\n\n${details}\n\nPlease confirm availability.`;
+              const wa = `https://wa.me/221763159797?text=${encodeURIComponent(waText)}`;
               return (
-                <Link
-                  key={slug}
-                  to="/tarifs"
-                  className="group block bg-card border border-border rounded-xl overflow-hidden hover-lift"
-                >
+                <div key={slug} className="group bg-card border border-border rounded-xl overflow-hidden hover-lift flex flex-col h-full">
                   <div className="img-zoom aspect-[4/3]">
                     <img src={cityImage[slug] ?? baobab} alt={city.name} loading="lazy" width={800} height={600} className="w-full h-full object-cover" />
                   </div>
-                  <div className="p-5">
+                  <div className="p-5 flex-1">
                     <div className="flex items-baseline justify-between gap-3">
                       <div>
                         <p className="eyebrow !text-[0.62rem]" style={{ color: "var(--ocre)" }}>
@@ -140,7 +146,20 @@ function Home() {
                       </div>
                     </div>
                   </div>
-                </Link>
+                  <div className="px-5 pb-5 flex items-center justify-between gap-3">
+                    <Link to="/tarifs" className="text-xs font-semibold inline-flex items-center gap-1 hover:underline">
+                      Voir <ArrowRight size={12} />
+                    </Link>
+                    <a
+                      href={wa}
+                      target="_blank"
+                      rel="noopener"
+                      className="text-[0.7rem] tracking-wide uppercase font-semibold px-3 py-1.5 rounded-full bg-sun-gradient text-white whitespace-nowrap"
+                    >
+                      {lang === "fr" ? "Réserver" : "Book"}
+                    </a>
+                  </div>
+                </div>
               );
             })}
           </div>
