@@ -67,37 +67,66 @@ function Page() {
 
 function CityCard({ city, lang }: { city: City; lang: "fr" | "en" }) {
   const rt = routes.find((r) => r.to === city.slug);
+  const waText = rt
+    ? (() => {
+        const stops = rt.stops.length > 0 ? rt.stops.map((s) => getCity(s)?.name).filter(Boolean).join(", ") : "";
+        const details = [
+          `Dakar → ${city.name}`,
+          `${lang === "fr" ? "Durée" : "Duration"}: ${formatDuration(rt.durationMin, lang)}`,
+          `${lang === "fr" ? "Tarif" : "Fare"}: ${formatXOF(rt.priceXOF)}`,
+          `${lang === "fr" ? "Départs" : "Departures"}: ${rt.departures.join(", ")}`,
+          stops ? `${lang === "fr" ? "Arrêts" : "Stops"}: ${stops}` : "",
+        ].filter(Boolean).join("\n");
+        return lang === "fr"
+          ? `Bonjour Téranga Express,\n\nJe souhaite réserver un billet pour le trajet suivant :\n\n${details}\n\nMerci de confirmer la disponibilité.`
+          : `Hello Téranga Express,\n\nI would like to book a ticket for the following route:\n\n${details}\n\nPlease confirm availability.`;
+      })()
+    : (lang === "fr"
+      ? `Bonjour Téranga Express, je souhaite réserver un billet Dakar → ${city.name}.`
+      : `Hello Téranga Express, I would like to book a ticket Dakar → ${city.name}.`);
+  const wa = `https://wa.me/221763159797?text=${encodeURIComponent(waText)}`;
   return (
-    <Link
-      to="/tarifs"
-      className="group block bg-card border border-border rounded-xl p-5 hover-lift"
-    >
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="eyebrow !text-[0.62rem] flex items-center gap-1.5" style={{ color: "var(--ocre)" }}>
-            <MapPin size={11} /> Dakar → {city.name}
-          </p>
-          <h3 className="mt-2 font-display text-2xl">{city.name}</h3>
-          <p className="text-xs text-muted-foreground mt-0.5">{city.region} · {city.countryName[lang]}</p>
+    <div className="group bg-card border border-border rounded-xl p-5 hover-lift flex flex-col h-full">
+      <div className="flex-1">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="eyebrow !text-[0.62rem] flex items-center gap-1.5" style={{ color: "var(--ocre)" }}>
+              <MapPin size={11} /> Dakar → {city.name}
+            </p>
+            <h3 className="mt-2 font-display text-2xl">{city.name}</h3>
+            <p className="text-xs text-muted-foreground mt-0.5">{city.region} · {city.countryName[lang]}</p>
+          </div>
+          <span className="text-[0.62rem] tracking-wider uppercase font-semibold px-2 py-1 rounded" style={{
+            background: city.type === "senegal" ? "color-mix(in oklab, var(--baobab) 12%, transparent)" : "color-mix(in oklab, var(--atlantique) 14%, transparent)",
+            color: city.type === "senegal" ? "var(--baobab)" : "var(--atlantique)",
+          }}>
+            {city.type === "senegal" ? "SN" : city.country}
+          </span>
         </div>
-        <span className="text-[0.62rem] tracking-wider uppercase font-semibold px-2 py-1 rounded" style={{
-          background: city.type === "senegal" ? "color-mix(in oklab, var(--baobab) 12%, transparent)" : "color-mix(in oklab, var(--atlantique) 14%, transparent)",
-          color: city.type === "senegal" ? "var(--baobab)" : "var(--atlantique)",
-        }}>
-          {city.type === "senegal" ? "SN" : city.country}
-        </span>
       </div>
-      {rt && (
-        <div className="mt-5 pt-4 border-t border-border flex items-end justify-between">
+      <div className="mt-5 pt-4 border-t border-border flex items-end justify-between">
+        {rt ? (
           <div>
             <p className="text-[0.65rem] uppercase tracking-wider text-muted-foreground">{formatDuration(rt.durationMin, lang)}</p>
             <p className="font-display text-xl mt-0.5" style={{ color: "var(--bougainvillier)" }}>{formatXOF(rt.priceXOF)}</p>
           </div>
-          <span className="text-xs font-semibold inline-flex items-center gap-1 group-hover:gap-2 transition-all">
-            Voir <ArrowRight size={12} />
-          </span>
+        ) : <div />}
+        <div className="flex items-center gap-2">
+          {rt && (
+            <Link to="/tarifs" className="text-xs font-semibold inline-flex items-center gap-1 hover:underline">
+              Voir <ArrowRight size={12} />
+            </Link>
+          )}
+          <a
+            href={wa}
+            target="_blank"
+            rel="noopener"
+            className="text-[0.7rem] tracking-wide uppercase font-semibold px-3 py-1.5 rounded-full bg-sun-gradient text-white whitespace-nowrap"
+          >
+            {lang === "fr" ? "Réserver" : "Book"}
+          </a>
         </div>
-      )}
-    </Link>
+      </div>
+    </div>
   );
 }

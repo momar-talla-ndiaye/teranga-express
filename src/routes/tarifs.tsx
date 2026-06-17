@@ -94,7 +94,18 @@ function Page() {
             <tbody>
               {filtered.map((r, i) => {
                 const c = getCity(r.to)!;
-                const wa = `https://wa.me/221763159797?text=${encodeURIComponent(`Bonjour, je souhaite réserver Dakar → ${c.name}.`)}`;
+                const stops = r.stops.length > 0 ? r.stops.map((s) => getCity(s)?.name).filter(Boolean).join(", ") : "";
+                const details = [
+                  `Dakar → ${c.name}`,
+                  `${lang === "fr" ? "Durée" : "Duration"}: ${formatDuration(r.durationMin, lang)}`,
+                  `${lang === "fr" ? "Tarif" : "Fare"}: ${formatXOF(r.priceXOF)}`,
+                  `${lang === "fr" ? "Départs" : "Departures"}: ${r.departures.join(", ")}`,
+                  stops ? `${lang === "fr" ? "Arrêts" : "Stops"}: ${stops}` : "",
+                ].filter(Boolean).join("\n");
+                const waText = lang === "fr"
+                  ? `Bonjour Téranga Express,\n\nJe souhaite réserver un billet pour le trajet suivant :\n\n${details}\n\nMerci de confirmer la disponibilité.`
+                  : `Hello Téranga Express,\n\nI would like to book a ticket for the following route:\n\n${details}\n\nPlease confirm availability.`;
+                const wa = `https://wa.me/221763159797?text=${encodeURIComponent(waText)}`;
                 return (
                   <tr key={i} className="border-t border-border hover:bg-secondary/50 transition-colors">
                     <td className="px-5 py-4">
