@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { ArrowRight, ArrowRightLeft, Search, Clock, MapPin, Users } from "lucide-react";
-import { cities, findRoutes, formatXOF, formatDuration, getCity } from "@/lib/data/routes";
+import { cities, findRoutes, formatXOF, formatDuration, getCity, type BusRoute } from "@/lib/data/routes";
 import { useI18n } from "@/lib/i18n";
+import { BookingDialog } from "@/components/site/BookingDialog";
 
 type Trip = "oneway" | "roundtrip";
 
