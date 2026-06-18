@@ -17,6 +17,9 @@ export function SearchEngine({ compact = false }: { compact?: boolean }) {
   const [returnDate, setReturnDate] = useState("");
   const [pax, setPax] = useState(1);
   const [submitted, setSubmitted] = useState(false);
+  const [bookingOpen, setBookingOpen] = useState(false);
+  const [selectedRoute, setSelectedRoute] = useState<BusRoute | null>(null);
+  const [selectedDeparture, setSelectedDeparture] = useState<string | undefined>(undefined);
 
   const results = useMemo(() => (submitted ? findRoutes(from, to) : []), [submitted, from, to]);
   const fromCity = getCity(from);
@@ -24,9 +27,10 @@ export function SearchEngine({ compact = false }: { compact?: boolean }) {
 
   const swap = () => { setFrom(to); setTo(from); };
 
-  const whatsappLink = (departure?: string) => {
-    const msg = `Bonjour Téranga Express, je souhaite réserver ${pax} place(s) ${fromCity?.name} → ${toCity?.name} le ${date}${departure ? ` (départ ${departure})` : ""}${trip === "roundtrip" && returnDate ? `, retour le ${returnDate}` : ""}.`;
-    return `https://wa.me/221763159797?text=${encodeURIComponent(msg)}`;
+  const openBooking = (rt: BusRoute, departure?: string) => {
+    setSelectedRoute(rt);
+    setSelectedDeparture(departure);
+    setBookingOpen(true);
   };
 
   return (
