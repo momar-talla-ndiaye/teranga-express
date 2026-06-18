@@ -206,9 +206,6 @@ export function SearchEngine({ compact = false }: { compact?: boolean }) {
     </div>
   );
 }
-    </div>
-  );
-}
 
 function Field({ label, icon, children }: { label: string; icon?: React.ReactNode; children: React.ReactNode }) {
   return (
