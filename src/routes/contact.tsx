@@ -83,8 +83,10 @@ function Page() {
                   placeholder={lang === "fr" ? "Votre trajet, date souhaitée, nombre de passagers…" : "Your route, preferred date, number of passengers…"}
                 />
               </label>
-              <button type="submit" className="inline-flex items-center gap-2 text-[0.78rem] tracking-[0.14em] uppercase font-semibold px-7 py-3.5 bg-sun-gradient text-white rounded-full">
-                <MessageCircle size={16} /> {lang === "fr" ? "Envoyer sur WhatsApp" : "Send on WhatsApp"}
+              {error && <p className="text-sm text-red-600">{error}</p>}
+              <button type="submit" disabled={loading} className="inline-flex items-center gap-2 text-[0.78rem] tracking-[0.14em] uppercase font-semibold px-7 py-3.5 bg-sun-gradient text-white rounded-full disabled:opacity-60">
+                {loading ? <Loader2 size={16} className="animate-spin" /> : <MessageCircle size={16} />}
+                {loading ? (lang === "fr" ? "Envoi…" : "Sending…") : (lang === "fr" ? "Envoyer sur WhatsApp" : "Send on WhatsApp")}
               </button>
             </form>
           )}
