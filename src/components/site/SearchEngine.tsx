@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { ArrowRight, ArrowRightLeft, Search, Clock, MapPin, Users } from "lucide-react";
-import { cities, findRoutes, formatXOF, formatDuration, getCity } from "@/lib/data/routes";
+import { cities, findRoutes, formatXOF, formatDuration, getCity, type BusRoute } from "@/lib/data/routes";
 import { useI18n } from "@/lib/i18n";
+import { BookingDialog } from "@/components/site/BookingDialog";
 
 type Trip = "oneway" | "roundtrip";
 
@@ -16,6 +17,9 @@ export function SearchEngine({ compact = false }: { compact?: boolean }) {
   const [returnDate, setReturnDate] = useState("");
   const [pax, setPax] = useState(1);
   const [submitted, setSubmitted] = useState(false);
+  const [bookingOpen, setBookingOpen] = useState(false);
+  const [selectedRoute, setSelectedRoute] = useState<BusRoute | null>(null);
+  const [selectedDeparture, setSelectedDeparture] = useState<string | undefined>(undefined);
 
   const results = useMemo(() => (submitted ? findRoutes(from, to) : []), [submitted, from, to]);
   const fromCity = getCity(from);
@@ -23,9 +27,10 @@ export function SearchEngine({ compact = false }: { compact?: boolean }) {
 
   const swap = () => { setFrom(to); setTo(from); };
 
-  const whatsappLink = (departure?: string) => {
-    const msg = `Bonjour Téranga Express, je souhaite réserver ${pax} place(s) ${fromCity?.name} → ${toCity?.name} le ${date}${departure ? ` (départ ${departure})` : ""}${trip === "roundtrip" && returnDate ? `, retour le ${returnDate}` : ""}.`;
-    return `https://wa.me/221763159797?text=${encodeURIComponent(msg)}`;
+  const openBooking = (rt: BusRoute, departure?: string) => {
+    setSelectedRoute(rt);
+    setSelectedDeparture(departure);
+    setBookingOpen(true);
   };
 
   return (
@@ -140,7 +145,7 @@ export function SearchEngine({ compact = false }: { compact?: boolean }) {
             <div className="bg-secondary border border-border rounded-xl p-8 text-center">
               <p className="text-sm text-secondary-foreground">{t("search.no_results")}</p>
               <a
-                href={whatsappLink()}
+                href={`https://wa.me/221763159797?text=${encodeURIComponent(`Bonjour Téranga Express, je cherche un trajet ${fromCity?.name} → ${toCity?.name} le ${date}.`)}`}
                 target="_blank"
                 rel="noopener"
                 className="inline-flex mt-4 px-5 py-2.5 text-xs font-semibold tracking-wide uppercase rounded-full bg-sun-gradient text-white"
@@ -176,12 +181,11 @@ export function SearchEngine({ compact = false }: { compact?: boolean }) {
                       <p className="font-display text-2xl" style={{ color: "var(--bougainvillier)" }}>{formatXOF(rt.priceXOF)}</p>
                       <p className="text-xs text-muted-foreground">× {pax} = {formatXOF(rt.priceXOF * pax)}</p>
                     </div>
-                    <a
-                      href={whatsappLink(rt.departures[0])}
-                      target="_blank"
-                      rel="noopener"
+                    <button
+                      type="button"
+                      onClick={() => openBooking(rt, rt.departures[0])}
                       className="inline-flex justify-center items-center text-[0.78rem] tracking-[0.14em] uppercase font-semibold px-5 py-3 rounded-full bg-primary text-primary-foreground hover:opacity-90 transition-opacity whitespace-nowrap"
-                    >{t("search.book_whatsapp")}</a>
+                    >{t("search.book_whatsapp")}</button>
                   </div>
                 </li>
               ))}
@@ -189,6 +193,16 @@ export function SearchEngine({ compact = false }: { compact?: boolean }) {
           )}
         </div>
       )}
+
+      <BookingDialog
+        open={bookingOpen}
+        onOpenChange={setBookingOpen}
+        route={selectedRoute}
+        travelDate={date}
+        returnDate={trip === "roundtrip" ? returnDate : undefined}
+        pax={pax}
+        departure={selectedDeparture}
+      />
     </div>
   );
 }

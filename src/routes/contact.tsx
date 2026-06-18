@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, MessageCircle, Loader2 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -18,13 +19,30 @@ export const Route = createFileRoute("/contact")({
 function Page() {
   const { t, lang } = useI18n();
   const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setLoading(true);
+    setError(null);
     const form = new FormData(e.currentTarget);
-    const name = String(form.get("name") || "");
-    const phone = String(form.get("phone") || "");
-    const message = String(form.get("message") || "");
+    const name = String(form.get("name") || "").trim();
+    const phone = String(form.get("phone") || "").trim();
+    const email = String(form.get("email") || "").trim()
+      || `${(phone.replace(/\D/g, "") || "anon")}@noemail.teranga`;
+    const message = String(form.get("message") || "").trim();
+
+    const { error: dbErr } = await supabase.from("contact_messages").insert({
+      name, email, phone: phone || null, message, status: "new",
+    });
+
+    setLoading(false);
+    if (dbErr) {
+      setError(lang === "fr" ? "Impossible d'enregistrer votre message. Réessayez." : "Could not save your message. Please try again.");
+      return;
+    }
+
     const text = `Bonjour Téranga Express,\n\nNom: ${name}\nTéléphone: ${phone}\n\n${message}`;
     window.open(`https://wa.me/221763159797?text=${encodeURIComponent(text)}`, "_blank");
     setSent(true);
@@ -65,8 +83,10 @@ function Page() {
                   placeholder={lang === "fr" ? "Votre trajet, date souhaitée, nombre de passagers…" : "Your route, preferred date, number of passengers…"}
                 />
               </label>
-              <button type="submit" className="inline-flex items-center gap-2 text-[0.78rem] tracking-[0.14em] uppercase font-semibold px-7 py-3.5 bg-sun-gradient text-white rounded-full">
-                <MessageCircle size={16} /> {lang === "fr" ? "Envoyer sur WhatsApp" : "Send on WhatsApp"}
+              {error && <p className="text-sm text-red-600">{error}</p>}
+              <button type="submit" disabled={loading} className="inline-flex items-center gap-2 text-[0.78rem] tracking-[0.14em] uppercase font-semibold px-7 py-3.5 bg-sun-gradient text-white rounded-full disabled:opacity-60">
+                {loading ? <Loader2 size={16} className="animate-spin" /> : <MessageCircle size={16} />}
+                {loading ? (lang === "fr" ? "Envoi…" : "Sending…") : (lang === "fr" ? "Envoyer sur WhatsApp" : "Send on WhatsApp")}
               </button>
             </form>
           )}
